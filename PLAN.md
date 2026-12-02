@@ -43,6 +43,8 @@ v3, a larger project to scope on its own:
 - **Color gamut view:** plot an image's colors on a color wheel.
 - **Limited-palette recolor:** for example Prussian blue, yellow ocher, vermillion, black and white, using pigment-mixing simulation (check the license of any mixing library), and flag colors the palette can't reach.
 
+**Value Study Lite** (`lite/`): a one-page version with upload, values and grid, packaged by `tools/build_lite_zip.py` for an Eden "Bring my own code" page (Starter includes 1 code page; limits are 200 files and 20 MB per version, and links must be relative). Eden pages can carry Eden tags such as `<eden-signup>` for an email box; none are added yet. Not yet tested on Eden itself.
+
 Smaller ideas raised along the way:
 
 - **Grid in presets:** an "include grid" option, since presets currently skip the grid and crop on purpose.

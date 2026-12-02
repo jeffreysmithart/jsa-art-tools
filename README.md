@@ -59,6 +59,12 @@ No install or build step. Either:
 - **The National Gallery, London** shares its images under CC BY-NC-ND 4.0, and public images are at most about 800 px. They're fine for private study, but please don't share altered versions, such as downloaded value studies, of its paintings.
 - **The National Gallery of Art (Washington)** has no live search, so the app searches a built-in index of its 2,926 open-access paintings (`data/nga-paintings.json`). To refresh it from the Gallery's published catalog, run `python3 tools/build_nga_index.py`.
 
+## Value Study Lite
+
+`lite/` is a one-page version with only upload, values (grayscale or color, all or 2–6 values, fit-to-image or even splits, squint, value bar chart) and the grid, plus a PNG download. It uses the same `js/color.js` and `js/process.js`, so its studies match the full app's. It has no museums, crop, sets, timer or log, and stores nothing but its settings.
+
+To host it somewhere that takes a folder or zip, such as an Eden "Bring my own code" page, run `python3 tools/build_lite_zip.py`. It writes `dist/value-study-lite.zip` with `index.html` at the top and the shared modules in `js/`. On GitHub Pages it's also at `/lite/`.
+
 ## Museum image relay
 
 The Met's, Mia's and Cleveland's image servers don't let web pages read image pixels, which the value tools need, so their images pass through a small relay you run on Cloudflare's free plan. It only relays images from those museums' image servers. Setup takes about 10 minutes: see [relay/README.md](relay/README.md). Then put its address in `js/config.js`. Until then, those three show "needs setup" and the app uses the other museums.
@@ -70,6 +76,7 @@ The Met's, Mia's and Cleveland's image servers don't let web pages read image pi
 node --test tests/*.test.js tests/*.test.mjs   # image-processing and relay unit tests
 python3 -m http.server 8765 &        # then, with Playwright installed:
 node tests/smoke.e2e.js              # browser test of both modes (museum responses are simulated)
+node tests/lite.e2e.js               # browser test of Value Study Lite, from the repo and from the built zip
 ```
 
 ## Files
@@ -88,3 +95,4 @@ node tests/smoke.e2e.js              # browser test of both modes (museum respon
 - `js/config.js`: site settings (the image relay address)
 - `relay/`: the Cloudflare image relay and its setup steps (`node tests/relay-dev.mjs` runs it locally)
 - `js/app.js`: the interface
+- `lite/`, `tools/build_lite_zip.py`: Value Study Lite and the script that packages it as a zip
